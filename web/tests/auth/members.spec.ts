@@ -21,6 +21,11 @@ test("members with a profile can view the directory", () => {
   expect(getMembersRedirect({ profileComplete: true })).toBeNull();
 });
 
+test("the profile page uses the same gate and returns to /members/profile", () => {
+  expect(getMembersRedirect(null, "/members/profile")).toBe("/sign-in?next=%2Fmembers%2Fprofile");
+  expect(getMembersRedirect({ profileComplete: false }, "/members/profile")).toBe("/profile/setup?next=%2Fmembers%2Fprofile");
+});
+
 test("search matches first, last, and full names ignoring case and accents", () => {
   expect(filterMembers(members, "")).toEqual(members);
   expect(filterMembers(members, "  ")).toEqual(members);

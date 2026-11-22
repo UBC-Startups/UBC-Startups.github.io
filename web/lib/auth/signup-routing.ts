@@ -15,9 +15,12 @@ export function getOnboardingPath(destination: string, profileComplete: boolean)
   return `/profile/setup?next=${encodeURIComponent(safeDestination)}`;
 }
 
-export function getMembersRedirect(account: { profileComplete: boolean } | null): string | null {
-  if (!account) return `/sign-in?next=${encodeURIComponent("/members")}`;
-  if (!account.profileComplete) return getOnboardingPath("/members", false);
+export function getMembersRedirect(
+  account: { profileComplete: boolean } | null,
+  destination: "/members" | "/members/profile" = "/members",
+): string | null {
+  if (!account) return `/sign-in?next=${encodeURIComponent(destination)}`;
+  if (!account.profileComplete) return getOnboardingPath(destination, false);
   return null;
 }
 

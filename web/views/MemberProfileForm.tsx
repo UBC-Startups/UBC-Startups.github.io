@@ -48,6 +48,7 @@ export default function MemberProfileForm({ profile }: { profile: MemberProfile 
     faculty: profile.faculty ?? "",
     major: profile.major ?? "",
     yearOfStudy: profile.yearOfStudy ?? "",
+    linkedinUrl: profile.linkedinUrl ?? "",
   });
   const [dirty, setDirty] = useState(false);
   const [state, action, pending] = useActionState(saveMemberProfile, {});
@@ -88,6 +89,7 @@ export default function MemberProfileForm({ profile }: { profile: MemberProfile 
             </div>
             <TextField id="major" name="major" label="Major / program" placeholder="e.g. Computer Science" maxLength={120} value={values.major} onChange={event => set("major")(event.target.value)} error={errors.major} />
             <SelectField id="year_of_study" label="Year of study" options={yearOfStudyOptions} value={values.yearOfStudy} onChange={set("yearOfStudy")} error={errors.yearOfStudy} />
+            <TextField id="linkedin_url" name="linkedin_url" label="LinkedIn (optional)" placeholder="linkedin.com/in/your-name" inputMode="url" autoComplete="url" containerClassName="sm:col-span-2" value={values.linkedinUrl} onChange={event => set("linkedinUrl")(event.target.value)} error={errors.linkedinUrl} />
           </div>
           {state.error && <Text role="alert" className="rounded-field border-l-2 border-solid border-brand-red bg-canvas px-md py-sm text-ink">{state.error}</Text>}
         </div>

@@ -11,6 +11,7 @@ export type MemberProfile = {
   faculty: string | null;
   major: string | null;
   yearOfStudy: string | null;
+  linkedinUrl: string | null;
 };
 
 export type MemberProfileFieldErrors = Partial<Record<keyof MemberProfile, string>>;
@@ -25,7 +26,7 @@ type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
 
 const MAX_MAJOR_CODE_POINTS = 120;
 
-export const profileColumns = "first_name, last_name, faculty, major, year_of_study";
+export const profileColumns = "first_name, last_name, faculty, major, year_of_study, linkedin_url";
 
 export function fromProfileRow(row: Omit<ProfileRow, "user_id">): MemberProfile {
   return {
@@ -34,7 +35,16 @@ export function fromProfileRow(row: Omit<ProfileRow, "user_id">): MemberProfile 
     faculty: row.faculty,
     major: row.major,
     yearOfStudy: row.year_of_study,
+    linkedinUrl: row.linkedin_url,
   };
+}
+
+const LINKEDIN_PROFILE = /^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/([^/?#\s]+)\/?(?:[?#].*)?$/i;
+
+// Accepts pasted LinkedIn profile links in common forms and stores one canonical URL.
+export function normalizeLinkedinUrl(value: string): string | undefined {
+  const handle = value.match(LINKEDIN_PROFILE)?.[1];
+  return handle ? `https://www.linkedin.com/in/${handle}` : undefined;
 }
 
 function choice(formData: FormData, name: string, options: ReadonlyArray<ProfileOption>): string | null | undefined {
@@ -55,12 +65,17 @@ export function parseMemberProfile(formData: FormData): { profile: MemberProfile
   if (major && Array.from(major).length > MAX_MAJOR_CODE_POINTS)
     fieldErrors.major = `Major must be ${MAX_MAJOR_CODE_POINTS} characters or fewer.`;
 
+  const linkedinInput = formData.get("linkedin_url")?.toString().trim() ?? "";
+  const linkedinUrl = linkedinInput ? normalizeLinkedinUrl(linkedinInput) : null;
+  if (linkedinUrl === undefined) fieldErrors.linkedinUrl = "Enter a LinkedIn profile link, like linkedin.com/in/your-name.";
+
   const profile = {
     firstName: names.firstName,
     lastName: names.lastName,
     faculty: faculty ?? null,
     major,
     yearOfStudy: yearOfStudy ?? null,
+    linkedinUrl: linkedinUrl ?? null,
   };
   return Object.keys(fieldErrors).length ? { profile, fieldErrors } : { profile };
 }
@@ -78,6 +93,7 @@ export async function updateMemberProfile(
       faculty: profile.faculty,
       major: profile.major,
       year_of_study: profile.yearOfStudy,
+      linkedin_url: profile.linkedinUrl,
     })
     .eq("user_id", userId)
     .select("user_id");

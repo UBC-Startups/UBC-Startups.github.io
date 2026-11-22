@@ -306,6 +306,11 @@ The Supabase tooling and client/session foundation are implemented. Next, featur
 owners design schemas, migrations, RLS, and database tests together: the portal
 owner handles identity, profiles, memberships, and shared permissions; the events
 owner handles events and registration workflows using the shared Auth identity.
+Members and event registrations are stored separately: `profiles` holds the
+optional faculty, major, and year shown at `/members/profile` and in the directory,
+while `event_registrations` keeps each event's answers. Registration may offer to
+copy matching answers into the profile with the member's consent; private and
+event-only answers stay with the registration.
 Coordinate migration application to staging through one maintainer. Resolve
 remaining Phase 0 policies before implementing dependent features; backend
 features and production launch remain incomplete.

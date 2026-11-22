@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState, type FormEvent } from "react";
 import { saveMemberProfile } from "@/app/members/profile/actions";
 import { Button, Text, TextField } from "@/components/ui";
 import { facultyOptions, yearOfStudyOptions, type ProfileOption } from "@/data/member-profile-options";
@@ -43,8 +43,14 @@ export default function MemberProfileForm({ profile }: { profile: MemberProfile 
   const [state, action, pending] = useActionState(saveMemberProfile, {});
   const set = (field: keyof typeof values) => (value: string) => setValues(current => ({ ...current, [field]: value }));
   const errors = state.fieldErrors ?? {};
+  // Submitting manually skips React's post-action form reset, which blanks controlled selects.
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => action(formData));
+  };
 
-  return <form action={action} noValidate className="flex flex-col gap-lg">
+  return <form action={action} onSubmit={submit} noValidate className="flex flex-col gap-lg">
     <div className="grid grid-cols-1 gap-lg sm:grid-cols-2">
       <TextField id="first_name" name="first_name" label="First name" required autoComplete="given-name" value={values.firstName} onChange={event => set("firstName")(event.target.value)} error={errors.firstName} />
       <TextField id="last_name" name="last_name" label="Last name" required autoComplete="family-name" value={values.lastName} onChange={event => set("lastName")(event.target.value)} error={errors.lastName} />

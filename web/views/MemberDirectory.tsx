@@ -36,7 +36,7 @@ export default function MemberDirectory({ members, currentUserId }: { members: D
       </Text>
     </div>
 
-    {visible.length > 0 && <ul className="m-0 grid list-none grid-cols-1 gap-md p-0 sm:grid-cols-2 lg:grid-cols-3">
+    {visible.length > 0 && <ul className="m-0 grid list-none grid-cols-2 gap-sm p-0 sm:grid-cols-3 sm:gap-md lg:grid-cols-4">
       {visible.map(member => <li key={member.id}><MemberCard member={member} isYou={member.id === currentUserId} /></li>)}
     </ul>}
 

@@ -4,7 +4,7 @@ import { startTransition, useActionState, useState, type FormEvent } from "react
 import { saveMemberProfile } from "@/app/members/profile/actions";
 import { Button, Card, Heading, Text, TextField } from "@/components/ui";
 import { facultyOptions, yearOfStudyOptions, type ProfileOption } from "@/data/member-profile-options";
-import type { MemberProfile } from "@/lib/members/profile";
+import { normalizeLinkedinUrl, type MemberProfile } from "@/lib/members/profile";
 import MemberCard from "./members/MemberCard";
 
 function SelectField({ id, label, options, value, onChange, error }: {
@@ -71,9 +71,10 @@ export default function MemberProfileForm({ profile }: { profile: MemberProfile 
     faculty: values.faculty || null,
     major: values.major.trim() || null,
     yearOfStudy: values.yearOfStudy || null,
+    linkedinUrl: normalizeLinkedinUrl(values.linkedinUrl.trim()) ?? null,
   };
 
-  return <div className="grid grid-cols-1 items-start gap-xl lg:grid-cols-[minmax(0,1fr)_340px]">
+  return <div className="grid grid-cols-1 items-start gap-xl lg:grid-cols-[minmax(0,1fr)_300px]">
     <Card as="section" aria-labelledby="profile-details-title" padding="none" className="overflow-hidden">
       <form action={action} onSubmit={submit} noValidate>
         <div className="flex flex-col gap-lg p-lg sm:p-xl">
@@ -102,7 +103,7 @@ export default function MemberProfileForm({ profile }: { profile: MemberProfile 
       </form>
     </Card>
 
-    <aside aria-labelledby="profile-preview-title" className="flex flex-col gap-sm lg:sticky lg:top-xl">
+    <aside aria-labelledby="profile-preview-title" className="flex w-full max-w-[300px] flex-col gap-sm lg:sticky lg:top-xl">
       <Text as="span" id="profile-preview-title" variant="label-m">Directory preview</Text>
       <MemberCard member={preview} isYou />
       <Text variant="body-s" className="text-ink-secondary">Only signed-in members can see the directory. Leave a field as “Not specified” to keep it off your card.</Text>

@@ -1,7 +1,7 @@
 -- Shared basic profile: public.profiles
 --
--- Verifies the constraints and access rules from 20261104011811_create_profiles.sql
--- and 20261108031411_allow_member_directory_reads.sql by acting as three callers:
+-- Verifies the constraints and access rules from 20261104011811_create_profiles.sql,
+-- 20261108031411_allow_member_directory_reads.sql, and 20261122214838_add_member_profile_fields.sql by acting as three callers:
 -- the profile owner, another signed-in account, and an anonymous request.
 --
 -- Everything runs in one transaction and is rolled back, so the synthetic
@@ -19,7 +19,7 @@
 begin;
 
 -- plan() must match the number of assertions in this file.
-select plan(17);
+select plan(21);
 
 -- Two synthetic accounts. auth.users is the real Supabase Auth table, so these
 -- UUIDs can satisfy the foreign key on profiles.user_id.
@@ -54,6 +54,12 @@ select throws_ok($$update public.profiles set first_name = E'\tAda'$$, '23514', 
 select throws_ok($$update public.profiles set last_name = E'Lovelace\n'$$, '23514', null, 'trailing newline in last name rejected');
 
 select throws_ok($$update public.profiles set last_name = null$$, '23502', null, 'missing last name rejected');
+
+-- Optional member details accept only the event registration choices.
+select lives_ok($$update public.profiles set faculty = 'science', major = 'Computer Science', year_of_study = '3'$$, 'owner can edit member details');
+select throws_ok($$update public.profiles set faculty = 'astrology'$$, '23514', null, 'unknown faculty rejected');
+select throws_ok($$update public.profiles set year_of_study = '9'$$, '23514', null, 'unknown year rejected');
+select throws_ok($$update public.profiles set major = ' CS'$$, '23514', null, 'untrimmed major rejected');
 
 -- 42501 from privileges, not RLS: UPDATE is granted only on (first_name,
 -- last_name), and column privileges are checked before policies run. This is

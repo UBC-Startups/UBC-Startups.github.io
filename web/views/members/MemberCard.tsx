@@ -19,12 +19,12 @@ export default function MemberCard({ member, isYou = false }: { member: Director
     </div>
     <div className="flex min-w-0 flex-1 flex-col gap-xxs px-xs pb-xs">
       <div className="flex items-start justify-between gap-xs">
-        <Heading as="h3" variant="heading-s" className="min-w-0 truncate text-[17px] leading-[1.3]">{name}</Heading>
+        <Heading as="h3" variant="heading-s" className="min-w-0 break-words text-[17px] leading-[1.3]">{name}</Heading>
         {member.linkedinUrl && <a href={member.linkedinUrl} target="_blank" rel="noreferrer" aria-label={`${name} on LinkedIn`} className="-m-xxs shrink-0 rounded-thumbnail p-xxs text-ink-secondary transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
           <LinkedinIcon />
         </a>}
       </div>
-      {member.major && <Text className="truncate">{member.major}</Text>}
+      {member.major && <Text className="line-clamp-2 break-words">{member.major}</Text>}
       {details && <Text variant="label-s" className="font-normal text-ink-secondary">{details}</Text>}
       {!member.major && !details && <Text variant="label-s" className="font-normal text-ink-tertiary">No details added yet</Text>}
     </div>

@@ -19,7 +19,7 @@
 begin;
 
 -- plan() must match the number of assertions in this file.
-select plan(21);
+select plan(23);
 
 -- Two synthetic accounts. auth.users is the real Supabase Auth table, so these
 -- UUIDs can satisfy the foreign key on profiles.user_id.
@@ -60,6 +60,8 @@ select lives_ok($$update public.profiles set faculty = 'science', major = 'Compu
 select throws_ok($$update public.profiles set faculty = 'astrology'$$, '23514', null, 'unknown faculty rejected');
 select throws_ok($$update public.profiles set year_of_study = '9'$$, '23514', null, 'unknown year rejected');
 select throws_ok($$update public.profiles set major = ' CS'$$, '23514', null, 'untrimmed major rejected');
+select lives_ok($$update public.profiles set linkedin_url = 'https://www.linkedin.com/in/ada-lovelace'$$, 'owner can add a LinkedIn profile');
+select throws_ok($$update public.profiles set linkedin_url = 'https://example.com/ada'$$, '23514', null, 'non-LinkedIn URL rejected');
 
 -- 42501 from privileges, not RLS: UPDATE is granted only on (first_name,
 -- last_name), and column privileges are checked before policies run. This is

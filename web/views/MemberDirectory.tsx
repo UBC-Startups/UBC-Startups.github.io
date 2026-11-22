@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button, Card, Heading, Text, TextField } from "@/components/ui";
+import { facultyOptions, optionLabel } from "@/data/member-profile-options";
 import { filterMembers, initials, type DirectoryMember } from "@/lib/members/search";
 
 const PAGE_SIZE = 12;
@@ -38,7 +39,11 @@ export default function MemberDirectory({ members }: { members: DirectoryMember[
       {visible.map(member => <li key={member.id}>
         <Card as="article" className="flex h-full flex-col gap-md">
           <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-full bg-brand-green/30 font-brand text-label-l text-ink">{initials(member)}</span>
-          <Heading as="h3" variant="heading-s" className="break-words">{member.firstName} {member.lastName}</Heading>
+          <div className="flex flex-col gap-xs">
+            <Heading as="h3" variant="heading-s" className="break-words">{member.firstName} {member.lastName}</Heading>
+            {member.major && <Text className="break-words">{member.major}</Text>}
+            {member.faculty && <Text variant="label-s" className="break-words text-ink-secondary">{optionLabel(facultyOptions, member.faculty)}</Text>}
+          </div>
         </Card>
       </li>)}
     </ul>}

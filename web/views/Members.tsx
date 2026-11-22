@@ -1,4 +1,4 @@
-import { Heading, Text } from "@/components/ui";
+import { Button, Heading, Text } from "@/components/ui";
 import Layout from "@/home/Layout";
 import PageHero from "@/home/sections/PageHero";
 import { SectionLabel } from "@/home/ui";
@@ -13,6 +13,7 @@ export default function Members({ members }: { members: DirectoryMember[] }) {
         <SectionLabel label="Member directory" />
         <Heading id="directory-title" variant="heading-xl">Find your people.</Heading>
         <Text className="max-w-[560px] text-ink-secondary">UBC students building something, plus the mentors, judges and speakers who&apos;ve been part of our events.</Text>
+        <Button href="/members/profile" className="self-start">Edit your profile</Button>
       </div>
       <MemberDirectory members={members} />
     </section>

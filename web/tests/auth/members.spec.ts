@@ -4,9 +4,9 @@ import { readAllDirectoryMembers } from "../../lib/members/directory-query";
 import { filterMembers, initials } from "../../lib/members/search";
 
 const members = [
-  { id: "1", firstName: "Léa", lastName: "Tremblay" },
-  { id: "2", firstName: "Maya", lastName: "Chen" },
-  { id: "3", firstName: "Arjun", lastName: "Mehta" },
+  { id: "1", firstName: "Léa", lastName: "Tremblay", faculty: null, major: null },
+  { id: "2", firstName: "Maya", lastName: "Chen", faculty: null, major: null },
+  { id: "3", firstName: "Arjun", lastName: "Mehta", faculty: null, major: null },
 ];
 
 test("signed-out visitors are sent to sign-in and return to /members", () => {
@@ -61,5 +61,5 @@ test("directory reads every profile even when each response is capped", async ()
 
 test("initials use the first character of each name", () => {
   expect(initials(members[0])).toBe("LT");
-  expect(initials({ id: "4", firstName: "😀ada", lastName: "lovelace" })).toBe("😀L");
+  expect(initials({ id: "4", firstName: "😀ada", lastName: "lovelace", faculty: null, major: null })).toBe("😀L");
 });

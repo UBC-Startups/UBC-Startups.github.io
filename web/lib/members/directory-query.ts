@@ -11,13 +11,13 @@ export async function readAllDirectoryMembers(supabase: SupabaseClient<Database>
   for (;;) {
     const { data, error, count } = await supabase
       .from("profiles")
-      .select("user_id, first_name, last_name", { count: "exact" })
+      .select("user_id, first_name, last_name, faculty, major", { count: "exact" })
       .order("first_name")
       .order("last_name")
       .order("user_id")
       .range(members.length, members.length + PAGE_SIZE - 1);
     if (error) throw error;
-    members.push(...data.map(row => ({ id: row.user_id, firstName: row.first_name, lastName: row.last_name })));
+    members.push(...data.map(row => ({ id: row.user_id, firstName: row.first_name, lastName: row.last_name, faculty: row.faculty, major: row.major })));
     if (!data.length || (count !== null && members.length >= count)) return members;
   }
 }

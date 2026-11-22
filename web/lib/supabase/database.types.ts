@@ -47,14 +47,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "faculty": string | null,"first_name": string,"last_name": string,"major": string | null,"user_id": string,"year_of_study": string | null
+                    "faculty": string | null,"first_name": string,"last_name": string,"linkedin_url": string | null,"major": string | null,"user_id": string,"year_of_study": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "faculty"?: string | null,"first_name": string,"last_name": string,"major"?: string | null,"user_id": string,"year_of_study"?: string | null
+                    "faculty"?: string | null,"first_name": string,"last_name": string,"linkedin_url"?: string | null,"major"?: string | null,"user_id": string,"year_of_study"?: string | null
                   }
                   Update: {
-                    "faculty"?: string | null,"first_name"?: string,"last_name"?: string,"major"?: string | null,"user_id"?: string,"year_of_study"?: string | null
+                    "faculty"?: string | null,"first_name"?: string,"last_name"?: string,"linkedin_url"?: string | null,"major"?: string | null,"user_id"?: string,"year_of_study"?: string | null
                   }
                   Relationships: [
                     

@@ -1,4 +1,4 @@
-export type DirectoryMember = { id: string; firstName: string; lastName: string; faculty: string | null; major: string | null };
+export type DirectoryMember = { id: string; firstName: string; lastName: string; faculty: string | null; major: string | null; yearOfStudy: string | null };
 
 function fold(value: string): string {
   return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase();

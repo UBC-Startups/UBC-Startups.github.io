@@ -12,9 +12,10 @@ export const metadata: Metadata = { title: "Members | UBC Startups" };
 
 async function MembersGate() {
   await connection();
-  const destination = getMembersRedirect(await readSignupAccount());
-  if (destination) redirect(destination);
-  return <Members members={await readMemberDirectory()} />;
+  const account = await readSignupAccount();
+  const destination = getMembersRedirect(account);
+  if (destination || !account) redirect(destination ?? "/sign-in");
+  return <Members members={await readMemberDirectory()} currentUserId={account.userId} />;
 }
 
 export default function Page() {

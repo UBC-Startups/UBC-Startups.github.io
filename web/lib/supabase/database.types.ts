@@ -47,14 +47,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "first_name": string,"last_name": string,"user_id": string
+                    "faculty": string | null,"first_name": string,"last_name": string,"major": string | null,"user_id": string,"year_of_study": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "first_name": string,"last_name": string,"user_id": string
+                    "faculty"?: string | null,"first_name": string,"last_name": string,"major"?: string | null,"user_id": string,"year_of_study"?: string | null
                   }
                   Update: {
-                    "first_name"?: string,"last_name"?: string,"user_id"?: string
+                    "faculty"?: string | null,"first_name"?: string,"last_name"?: string,"major"?: string | null,"user_id"?: string,"year_of_study"?: string | null
                   }
                   Relationships: [
                     

@@ -54,7 +54,8 @@ const events = [{
   duration: "2.5–3 hours",
   format: "Workshop, pitch prep, elevator pitches, feedback, networking",
   whoFor: "Students interested in startups, first-time founders, and anyone looking to improve their pitching skills.",
-  status: "default",
+  status: "past",
+  extraTags: ["Past event"],
   image: pitchPropelImg
 }, {
   term: "Term 1",

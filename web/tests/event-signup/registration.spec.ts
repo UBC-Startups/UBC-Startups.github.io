@@ -500,10 +500,33 @@ test("valid progression preserves answers, counters, and agreements", async ({
     );
     await expect(motivationCounter).toHaveText("150 / 150 words");
 
-    // Let the debounced draft save finish, then reload into the same session.
+    const readDraft = () =>
+      harness.readRegistration({ eventId: event.id, userId: user.id });
+    const savedStatus = page.getByText("Progress saved", { exact: true });
+
+    await expect.poll(readDraft, { timeout: 15_000 }).toMatchObject({
+      answers: { team_contribution: contribution },
+    });
+    await expect(savedStatus).toBeVisible();
+
+    await page.getByRole("link", { name: "Back to events" }).click();
     await expect(
-      page.getByText("Progress saved", { exact: true }),
-    ).toBeVisible({ timeout: 15_000 });
+      page.getByRole("heading", { name: "Events", exact: true }),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/events\/casehack-2026\/register$/);
+    await expect(currentStep(page)).toHaveAccessibleName(/Application questions/);
+
+    const editedContribution =
+      "I bring calm prototyping, frontend skills, and clear documentation.";
+    await page
+      .locator('textarea[name="question:team_contribution"]')
+      .fill(editedContribution);
+    await expect.poll(readDraft, { timeout: 15_000 }).toMatchObject({
+      answers: { team_contribution: editedContribution },
+    });
+    await expect(savedStatus).toBeVisible();
+
     await page.reload();
     await expect(
       page.getByRole("heading", { name: "Registration", exact: true }),
@@ -532,6 +555,9 @@ test("valid progression preserves answers, counters, and agreements", async ({
     await expect(
       page.locator('textarea[name="question:participation_motivation"]'),
     ).toHaveValue(motivation);
+    await expect(
+      page.locator('textarea[name="question:team_contribution"]'),
+    ).toHaveValue(editedContribution);
     await expect(
       page.locator('textarea[name="question:problem_solution"]'),
     ).toHaveValue(defaultProblemSolution);

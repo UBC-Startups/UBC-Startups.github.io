@@ -44,10 +44,8 @@ function initialStatus(
 /**
  * Thin React lifecycle around the pure autosave coordinator.
  *
- * The coordinator is created on every effect setup and stopped on cleanup.
- * This intentionally handles React development StrictMode's
- * setup -> cleanup -> setup sequence by creating a fresh, usable coordinator
- * instead of reviving the stopped one.
+ * Each effect setup starts a fresh coordinator from the last confirmed save.
+ * The checkpoint survives effect restarts from React Activity and StrictMode.
  */
 export function useDraftAutosave({
   initialRevision,
@@ -60,13 +58,13 @@ export function useDraftAutosave({
     saveRef.current = saveDraftAction;
   }, [saveDraftAction]);
 
-  const initialRef = useRef<{
+  const checkpointRef = useRef<{
     revision: number;
     snapshot: RegistrationDraftSnapshot;
     savedAt: string | null;
   } | null>(null);
-  if (initialRef.current === null) {
-    initialRef.current = {
+  if (checkpointRef.current === null) {
+    checkpointRef.current = {
       revision: initialRevision,
       snapshot: initialSnapshot,
       savedAt: initialSavedAt ?? null,
@@ -82,15 +80,34 @@ export function useDraftAutosave({
 
   useEffect(() => {
     mountedRef.current = true;
-    const initial = initialRef.current;
+    const initial = checkpointRef.current;
     if (!initial) return;
 
     const coordinator = new DraftAutosaveCoordinator({
       initialRevision: initial.revision,
       initialSnapshot: initial.snapshot,
       initialSavedAt: initial.savedAt,
-      save: (snapshot, expectedRevision) =>
-        saveRef.current(expectedRevision, draftSnapshotToFormData(snapshot)),
+      save: async (snapshot, expectedRevision) => {
+        const result = await saveRef.current(
+          expectedRevision,
+          draftSnapshotToFormData(snapshot),
+        );
+
+        const checkpoint = checkpointRef.current;
+        if (
+          result.kind === "saved" &&
+          checkpoint !== null &&
+          result.revision > checkpoint.revision
+        ) {
+          checkpointRef.current = {
+            revision: result.revision,
+            snapshot,
+            savedAt: result.savedAt,
+          };
+        }
+
+        return result;
+      },
       onStatus: (next) => {
         // Ignore stopped coordinators and unmounted components.
         if (!mountedRef.current) return;

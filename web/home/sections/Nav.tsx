@@ -51,11 +51,23 @@ export default function Nav({ active }: { active?: string }) {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
     document.addEventListener("keydown", onKeyDown);
-    const previousOverflow = document.body.style.overflow;
+    // `overflow: hidden` alone doesn't reliably stop touch-scroll on iOS
+    // Safari, which let the page scroll behind the (fixed) panel and dragged
+    // its contents, including the social icons, along with it. Pinning the
+    // body in place at its current scroll offset blocks that at the source.
+    const scrollY = window.scrollY;
+    const { position, top, width, overflow } = document.body.style;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = "100%";
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
+      document.body.style.position = position;
+      document.body.style.top = top;
+      document.body.style.width = width;
+      document.body.style.overflow = overflow;
+      window.scrollTo(0, scrollY);
     };
   }, [open]);
 
@@ -95,17 +107,17 @@ export default function Nav({ active }: { active?: string }) {
       aria-hidden={!open}
       className={`fixed inset-y-0 right-0 z-[70] flex w-4/5 max-w-[320px] flex-col gap-xl bg-inverse px-lg py-lg shadow-2xl transition-transform duration-300 ease-out lg:hidden ${open ? "translate-x-0" : "translate-x-full"}`}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex shrink-0 items-center justify-between">
         <Link href="/" onClick={() => { window.scrollTo(0, 0); setOpen(false); }} className="flex items-center gap-xs text-brand text-ink-inverse no-underline">
           <Image src="/figma/logo-mark-inverse.svg" alt="" width={28} height={28} className="block" />
           UBC Startups
         </Link>
         <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="m-0 flex size-10 cursor-pointer items-center justify-center rounded-pill border-0 bg-transparent text-ink-inverse hover:bg-white/10"><CloseIcon /></button>
       </div>
-      <ul className="m-0 flex list-none flex-col gap-xs p-0">
+      <ul className="m-0 flex min-h-0 flex-1 list-none flex-col gap-xs overflow-y-auto p-0">
         {navLinks.map(item => <li key={item.label}><NavItem item={item} active={active} mobile tone="dark" onClick={() => setOpen(false)} /></li>)}
       </ul>
-      <div className="mt-auto flex gap-md"><SocialIcons tone="dark" /></div>
+      <div className="mt-auto flex shrink-0 gap-md"><SocialIcons tone="dark" /></div>
     </div>
   </header>;
 }

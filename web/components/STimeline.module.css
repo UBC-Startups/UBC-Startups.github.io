@@ -1,0 +1,96 @@
+.container {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  background: linear-gradient(
+    180deg,
+    #0a0a0a,
+    #18211f 22%,
+    #1f2422 42%,
+    #3a2a24 66%,
+    #5a3022 84%,
+    #7a3a25
+  );
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.eventLink {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hitArea {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.eventLink:focus-visible .hitArea {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.eventLink:hover .halo {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.halo {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: background 0.15s ease;
+}
+
+.dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  display: block;
+  color: #fff;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-brand);
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.date {
+  display: block;
+  font-family: var(--font-brand);
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.25;
+  opacity: 0.85;
+  white-space: nowrap;
+}

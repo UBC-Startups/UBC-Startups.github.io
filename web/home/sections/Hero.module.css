@@ -93,7 +93,12 @@
   padding: 0;
   height: 190px;
   min-width: 860px;
-  @media (max-width: 639px) { min-width: 0; width: 100%; margin: 0 14px; height: 240px; }
+
+}
+
+.TrackDesktop {
+  /* Mobile uses STimeline (see STimeline.jsx) instead of this flat line. */
+  @media (max-width: 639px) { display: none; }
 
 }
 
@@ -111,39 +116,6 @@
   position: absolute;
   inset: -7.36px 0;
   img { display: block; width: 100%; height: 100%; max-width: none; }
-
-  /* The source asset's arrowhead is a thin sliver of its very wide, fixed-
-     height viewBox — below its originally-designed width range, stretching
-     to a fixed height shrinks it to the point of being unreadable. Hide it
-     in favor of .ArrowLine, a CSS arrow sized independently of line length. */
-  @media (max-width: 639px) { display: none; }
-
-}
-
-.ArrowLine {
-  display: none;
-
-  @media (max-width: 639px) {
-    display: block;
-    position: absolute;
-    left: 0;
-    right: 20px;
-    top: -1px;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.9);
-
-    &::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 50%;
-      width: 18px;
-      height: 18px;
-      border-top: 3px solid rgba(255, 255, 255, 0.9);
-      border-right: 3px solid rgba(255, 255, 255, 0.9);
-      transform: translate(1px, -50%) rotate(45deg);
-    }
-  }
 
 }
 
@@ -191,7 +163,7 @@
   background: rgba(255, 255, 255, 0);
   transition: background 0.2s;
 
-  .MilestoneLink:hover & {
+  .MilestoneLink:hover &, .MilestoneLinkMobile:hover & {
     background: rgba(255, 90, 31, 0.14);
   }
 
@@ -217,6 +189,9 @@
     background: var(--color-accent);
   }
 
+  /* Dots sit directly on the S-curve on mobile, so no stem is needed. */
+  @media (max-width: 639px) { display: none; }
+
 }
 
 .Dot {
@@ -229,7 +204,7 @@
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
   transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
 
-  .MilestoneLink:hover & {
+  .MilestoneLink:hover &, .MilestoneLinkMobile:hover & {
     background: var(--color-accent);
     box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.25);
     transform: scale(1.15);
@@ -237,7 +212,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-    .MilestoneLink:hover & { transform: none; }
+    .MilestoneLink:hover &, .MilestoneLinkMobile:hover & { transform: none; }
   }
 
 }

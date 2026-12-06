@@ -1,0 +1,88 @@
+.Root {
+  position: relative;
+  margin: 0 -20px;
+  display: none;
+
+  @media (max-width: 639px) { display: block; }
+
+}
+
+.Svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+
+}
+
+.Event {
+  display: contents;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+
+}
+
+.Halo {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.2s;
+
+  .Event:hover & {
+    background: rgba(255, 90, 31, 0.2);
+  }
+
+}
+
+.Dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: background 0.2s, transform 0.2s;
+
+  .Event:hover & {
+    background: var(--color-accent);
+    transform: scale(1.15);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    .Event:hover & { transform: none; }
+  }
+
+}
+
+.Label {
+  position: absolute;
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+
+  font-family: var(--font-brand);
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--color-ink-inverse);
+
+}
+
+.Name {
+
+  font-weight: 500;
+  transition: color 0.2s;
+
+  .Event:hover & {
+    color: var(--color-accent);
+  }
+
+}
+
+.Date {
+  opacity: 0.85;
+
+}

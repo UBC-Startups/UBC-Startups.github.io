@@ -8,6 +8,7 @@ import { figma } from "../theme";
 import { timeline } from "../content";
 import { Glow } from "../ui";
 import { Button } from "../../components/ui";
+import STimeline from "./STimeline";
 const LINE_Y = 95; // distance from top of the timeline box to the arrow
 
 const entrance = (reduceMotion, delay = 0, distance = 20) => ({
@@ -43,18 +44,29 @@ function Timeline({
   reduceMotion
 }) {
   return <section id="events" aria-label="This year's events" className={styles.TimelineScroller}>
-      <ol className={styles.Track}>
+      <motion.ol initial={reduceMotion ? false : {
+      opacity: 0,
+      y: 12
+    }} animate={{
+      opacity: 1,
+      y: 0
+    }} transition={{
+      duration: reduceMotion ? 0 : 1.4,
+      delay: reduceMotion ? 0 : 0.15,
+      ease: [0.22, 1, 0.36, 1]
+    }} className={`${styles.Track} ${styles.TrackDesktop}`}>
         <motion.li aria-hidden initial={reduceMotion ? false : {
+        opacity: 0,
         scaleX: 0
       }} animate={{
+        opacity: 1,
         scaleX: 1
       }} transition={{
-        duration: reduceMotion ? 0 : 0.8,
-        delay: reduceMotion ? 0 : 0.25,
+        duration: reduceMotion ? 0 : 1.1,
+        delay: reduceMotion ? 0 : 0.3,
         ease: [0.22, 1, 0.36, 1]
       }} className={styles.Arrow}>
           <div className={styles.ArrowImage}><img src={figma("timeline-arrow.svg")} alt="" /></div>
-          <div aria-hidden className={styles.ArrowLine} />
         </motion.li>
         {timeline.map((m, index) => {
         // Animate only opacity so the CSS centering transform stays intact.
@@ -66,14 +78,15 @@ function Timeline({
             opacity: 1
           },
           transition: {
-            duration: reduceMotion ? 0 : 0.4,
-            delay: reduceMotion ? 0 : 0.45 + index * 0.08
+            duration: reduceMotion ? 0 : 0.5,
+            delay: reduceMotion ? 0 : 0.55 + index * 0.09
           }
         };
         const label = <p className={styles.MilestoneLabel}>
               {m.name}
               <br />({m.date})
             </p>;
+
         return m.side === "above" ? <motion.li {...reveal} key={m.name} style={{
           left: `${m.x * 100}%`,
           bottom: `calc(100% - ${LINE_Y}px)`
@@ -96,7 +109,8 @@ function Timeline({
               </Link>
             </motion.li>;
       })}
-      </ol>
+      </motion.ol>
+      <STimeline />
     </section>;
 }
 

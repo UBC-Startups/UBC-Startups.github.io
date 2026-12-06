@@ -14,18 +14,18 @@ function getSnapshot() {
   return window.matchMedia(query).matches;
 }
 
-// Consumers gate Motion's `initial` prop on this value, and `initial` is only
-// ever read on a component's first mount — if this returned true (the old
-// behavior), every statically-prerendered page would permanently bake
-// initial={false} into its first paint, since the real per-visitor OS
-// preference can't be known at build time. That silently skipped every
-// entrance animation for every visitor, motion-sensitive or not, since
-// correcting the value after hydration can no longer replay `initial`.
-// Default to false (assume motion is fine); the rare visitor who actually
-// prefers reduced motion gets corrected to true moments later, before the
-// animation reaches a visible frame.
+// Consumers gate Motion's `initial` prop on this value, and Motion bakes
+// whatever `initial` resolves to directly into the server-rendered HTML —
+// if this returned false (motion assumed fine), a visitor with JavaScript
+// disabled or failed would be stuck with content frozen at its pre-animation
+// (invisible) state forever, since there's no hydration to correct it.
+// Default to true (assume reduced motion) so server output is always
+// immediately visible; a visitor who actually allows motion gets corrected
+// moments after hydration, before the animation reaches a visible frame —
+// the one tradeoff is no entrance animation on a page view that completes
+// before that correction lands (e.g. a statically-prerendered first paint).
 function getServerSnapshot() {
-  return false;
+  return true;
 }
 
 export function usePrefersReducedMotion() {

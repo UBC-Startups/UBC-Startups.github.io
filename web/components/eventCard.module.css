@@ -183,6 +183,14 @@
 
 }
 
+.ActionRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+}
+
 .ComingSoonPill {
     display: inline-flex;
     align-self: flex-start;

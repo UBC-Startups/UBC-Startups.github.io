@@ -103,6 +103,7 @@ const events = [{
   whoFor: "Business, Computer Science, Engineering, and Design students interested in startups, innovation, and product development.",
   status: "next",
   extraTags: ["Flagship", "New"],
+  pageLink: "/events/casehack",
   image: caseHackImg
 }, {
   term: "Term 2",

@@ -18,6 +18,7 @@ const EventCard = ({
   status,
   signUpLink,
   detailsLink,
+  pageLink,
   photos = [],
   image
 }) => {
@@ -63,7 +64,10 @@ const EventCard = ({
                         {photos.map((photo, i) => <img key={i} src={photo} alt={`${title} photo ${i + 1}`} className={styles.Photo} />)}
                     </div>}
 
-                {status === "next" && <p className={styles.ComingSoonPill}>Sign up details coming soon</p>}
+                {status === "next" && <div className={styles.ActionRow}>
+                        {pageLink && <Link href={pageLink} className={styles.SignUpRouterLink}>Learn more</Link>}
+                        <p className={styles.ComingSoonPill}>Sign up details coming soon</p>
+                    </div>}
                 {status === "default" && signUpLink && (signUpLink.startsWith("/") ? <Link href={signUpLink} className={styles.SignUpRouterLink}>Sign up</Link> : <a href={signUpLink} target="_blank" rel="noreferrer" className={styles.SignUpButton}>Sign up</a>)}
                 {status === "past" && detailsLink && <a href={detailsLink} target="_blank" rel="noreferrer" className={styles.DetailsLink}>See more details →</a>}
             </div>
